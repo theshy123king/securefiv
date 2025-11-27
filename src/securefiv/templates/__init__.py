@@ -1,0 +1,2 @@
+"""Templates package for securefiv."""
+

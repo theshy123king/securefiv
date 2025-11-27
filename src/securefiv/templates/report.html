@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Firmware Verification Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; background: #f8f9fb; color: #1f2933; }
+    h1 { margin-bottom: 0.2rem; }
+    .muted { color: #6b7280; }
+    .section { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem 1.5rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .key { font-weight: 600; }
+    .value { font-family: monospace; }
+    .badge { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
+    .ok { background: #ecfdf3; color: #065f46; border: 1px solid #6ee7b7; }
+    .fail { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 0.4rem 0.3rem; }
+    th { font-size: 0.9rem; color: #4b5563; }
+    tr:nth-child(even) { background: #f9fafb; }
+    code { background: #f3f4f6; padding: 0.1rem 0.25rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Firmware Verification Report</h1>
+  <p class="muted">${firmware}</p>
+
+  <div class="section">
+    <div>
+      <span class="key">Signature verified:</span>
+      ${signature_badge}
+    </div>
+    <div><span class="key">Algorithm:</span> <span class="value">${algorithm}</span></div>
+    <div><span class="key">Payload SHA-256:</span> <span class="value">${digest}</span></div>
+    <div><span class="key">Payload size:</span> <span class="value">${payload_size} bytes</span></div>
+  </div>
+
+  <div class="section">
+    <h3>Header</h3>
+    ${header_block}
+  </div>
+
+  <div class="section">
+    <h3>Metadata</h3>
+    ${metadata_block}
+  </div>
+
+  <div class="section">
+    <h3>Errors</h3>
+    ${errors_block}
+  </div>
+</body>
+</html>
